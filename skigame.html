@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>2D Skiing Game</title>
+  <style>
+    body {
+      margin: 0;
+      background: #003366;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+      color: white;
+    }
+    canvas {
+      background: #e6f7ff;
+      border: 4px solid #ffffff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+    #overlay {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      font-size: 18px;
+      text-shadow: 0 0 6px #000;
+      z-index: 10;
+    }
+    #back-button {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 11;
+    }
+    #back-button a {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #ffffff;
+      color: #003366;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      box-shadow: 0 0 6px rgba(0,0,0,0.4);
+    }
+    #back-button a:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+<div id="back-button">
+  <a href="index.html">Back to main page</a>
+</div>
+
+<div id="overlay">
+  <div>WASD (or arrows) to carve. Avoid trees and rocks!</div>
+  <div>Distance: <span id="score">0</span> m</div>
+</div>
+<canvas id="game" width="400" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const scoreEl = document.getElementById("score");
+
+// Player (skier)
+const player = {
+  x: canvas.width / 2,
+  y: canvas.height * 0.75,
+  r: 16,
+  vx: 0,
+  vy: 0
+};
+
+// Input
+const keys = {};
+window.addEventListener("keydown", e => {
+  keys[e.key.toLowerCase()] = true;
+  if (gameOver) resetGame();
+});
+window.addEventListener("keyup",   e => {
+  keys[e.key.toLowerCase()] = false;
+});
+
+let obstacles = [];
+let snowParticles = [];
+let runWidth = 200;
+let baseScrollSpeed = 2.2;
+let scrollSpeed = baseScrollSpeed;
+let distance = 0;
+let gameOver = false;
+
+// Physics params
+const downhillAccel = 0.06;
+const turnAccel = 0.20;
+const friction = 0.985;
+const edgeFriction = 0.90;
+const maxSpeed = 6.0;
+
+function resetGame() {
+  obstacles.length = 0;
+  snowParticles.length = 0;
+  runWidth = 200;
+  baseScrollSpeed = 2.2;
+  scrollSpeed = baseScrollSpeed;
+  distance = 0;
+  gameOver = false;
+  player.x = canvas.width / 2;
+  player.y = canvas.height * 0.75;
+  player.vx = 0;
+  player.vy = 0;
+  for (let i = 0; i < 60; i++) spawnObstacle(-i * 80);
+  for (let i = 0; i < 80; i++) spawnSnow();
+  scoreEl.textContent = "0";
+}
+
+function spawnSnow() {
+  snowParticles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2 + 1,
+    vy: Math.random() * 1 + 0.5
+  });
+}
+
+function spawnObstacle(forcedY) {
+  const type = Math.random() < 0.7 ? "tree" : "rock";
+  const laneOffset = (Math.random() * 2 - 1) * (runWidth / 2 - 20);
+  const centerX = canvas.width / 2;
+  const x = centerX + laneOffset;
+  const y = forcedY !== undefined ? forcedY : -40;
+  obstacles.push({ x, y, type, w: 26, h: 30 });
+}
+
+function updatePhysics() {
+  // Gravity along slope
+  player.vy += downhillAccel;
+
+  // Carving / speed control
+  if (keys["a"] || keys["arrowleft"])  player.vx -= turnAccel;
+  if (keys["d"] || keys["arrowright"]) player.vx += turnAccel;
+  if (keys["w"] || keys["arrowup"])    player.vy -= 0.05; // scrub speed
+  if (keys["s"] || keys["arrowdown"])  player.vy += 0.03; // tuck
+
+  // Cap speed
+  const speed = Math.hypot(player.vx, player.vy);
+  if (speed > maxSpeed) {
+    const k = maxSpeed / speed;
+    player.vx *= k;
+    player.vy *= k;
+  }
+
+  // Base friction
+  player.vx *= friction;
+  player.vy *= friction;
+
+  // Extra drag in deep snow off the groomed run
+  const centerX = canvas.width / 2;
+  const distFromCenter = Math.abs(player.x - centerX);
+  if (distFromCenter > runWidth / 2) {
+    player.vx *= edgeFriction;
+    player.vy *= edgeFriction;
+  }
+
+  // Update position
+  player.x += player.vx;
+  player.y += player.vy * 0.18;
+
+  // Bounds
+  if (player.x < player.r) {
+    player.x = player.r;
+    player.vx *= -0.4;
+  }
+  if (player.x > canvas.width - player.r) {
+    player.x = canvas.width - player.r;
+    player.vx *= -0.4;
+  }
+  if (player.y < canvas.height * 0.55) {
+    player.y = canvas.height * 0.55;
+    player.vy = Math.max(player.vy, 0);
+  }
+  if (player.y > canvas.height * 0.85) {
+    player.y = canvas.height * 0.85;
+    player.vy = Math.min(player.vy, 0);
+  }
+}
+
+function updateSnow() {
+  snowParticles.forEach(s => {
+    s.y += s.vy;
+    if (s.y > canvas.height) {
+      s.y = -10;
+      s.x = Math.random() * canvas.width;
+    }
+  });
+}
+
+function update() {
+  if (gameOver) return;
+  updatePhysics();
+
+  const visualSpeed = scrollSpeed + Math.max(0, player.vy * 0.4);
+  obstacles.forEach(o => o.y += visualSpeed);
+
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    if (obstacles[i].y > canvas.height + 60) {
+      obstacles.splice(i, 1);
+      distance += 5;
+      scoreEl.textContent = distance;
+      if (distance % 50 === 0) {
+        scrollSpeed += 0.35;
+        runWidth = Math.max(140, runWidth - 8);
+      }
+      spawnObstacle(-Math.random() * 120 - 40);
+    }
+  }
+
+  // Collisions
+  for (const o of obstacles) {
+    const dx = Math.abs(player.x - o.x);
+    const dy = Math.abs(player.y - o.y);
+    if (dx < player.r + o.w / 2 - 4 && dy < player.r + o.h / 2 - 4) {
+      gameOver = true;
+      break;
+    }
+  }
+
+  updateSnow();
+}
+
+function drawMountain() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#d0e8ff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const centerX = canvas.width / 2;
+  ctx.fillStyle = "#f8fbff";
+  ctx.beginPath();
+  ctx.moveTo(centerX - runWidth / 2, 0);
+  ctx.lineTo(centerX + runWidth / 2, 0);
+  ctx.lineTo(centerX + runWidth / 2 + 40, canvas.height);
+  ctx.lineTo(centerX - runWidth / 2 - 40, canvas.height);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(200,200,255,0.5)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(centerX - 25, 0);
+  ctx.lineTo(centerX - 50, canvas.height);
+  ctx.moveTo(centerX + 25, 0);
+  ctx.lineTo(centerX + 50, canvas.height);
+  ctx.stroke();
+}
+
+function drawSnow() {
+  ctx.fillStyle = "rgba(255,255,255,0.9)";
+  snowParticles.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function drawObstacles() {
+  obstacles.forEach(o => {
+    if (o.type === "tree") {
+      ctx.fillStyle = "#8b4513";
+      ctx.fillRect(o.x - 4, o.y + 8, 8, 18);
+      ctx.fillStyle = "#015c1a";
+      ctx.beginPath();
+      ctx.moveTo(o.x, o.y - 12);
+      ctx.lineTo(o.x - 16, o.y + 10);
+      ctx.lineTo(o.x + 16, o.y + 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(o.x, o.y);
+      ctx.lineTo(o.x - 14, o.y + 20);
+      ctx.lineTo(o.x + 14, o.y + 20);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.fillStyle = "#6e6e6e";
+      ctx.beginPath();
+      ctx.moveTo(o.x - 14, o.y + 10);
+      ctx.lineTo(o.x, o.y - 6);
+      ctx.lineTo(o.x + 14, o.y + 10);
+      ctx.lineTo(o.x + 8, o.y + 18);
+      ctx.lineTo(o.x - 8, o.y + 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#4a4a4a";
+      ctx.stroke();
+    }
+  });
+}
+
+function drawPlayer() {
+  ctx.save();
+  ctx.translate(player.x, player.y);
+  const tilt = player.vx * 0.06;
+  ctx.rotate(tilt);
+
+  ctx.strokeStyle = "#333333";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-player.r, player.r + 6);
+  ctx.lineTo(-player.r - 16, player.r + 30);
+  ctx.moveTo(player.r, player.r + 6);
+  ctx.lineTo(player.r + 16, player.r + 30);
+  ctx.stroke();
+
+  ctx.fillStyle = "#ff3333";
+  ctx.beginPath();
+  ctx.arc(0, 0, player.r, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffe0bd";
+  ctx.beginPath();
+  ctx.arc(0, -player.r - 10, 8, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#222";
+  ctx.fillRect(-10, -player.r - 14, 20, 7);
+  ctx.fillStyle = "#66ccff";
+  ctx.fillRect(-8, -player.r - 12, 16, 5);
+
+  ctx.restore();
+}
+
+function drawHUD() {
+  if (gameOver) {
+    ctx.fillStyle = "rgba(0,0,0,0.65)";
+    ctx.fillRect(0, canvas.height / 2 - 80, canvas.width, 160);
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.font = "28px sans-serif";
+    ctx.fillText("You crashed!", canvas.width / 2, canvas.height / 2 - 8);
+    ctx.font = "18px sans-serif";
+    ctx.fillText("Distance: " + distance + " m", canvas.width / 2, canvas.height / 2 + 18);
+    ctx.fillText("Press any key to ski again", canvas.width / 2, canvas.height / 2 + 44);
+  }
+}
+
+function draw() {
+  drawMountain();
+  drawObstacles();
+  drawPlayer();
+  drawSnow();
+  drawHUD();
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+resetGame();
+loop();
+</script>
+</body>
+</html>

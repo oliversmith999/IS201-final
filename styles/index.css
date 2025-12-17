@@ -1,0 +1,71 @@
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url("../Images/powder_ski_snowbasin-resort_2022.jpg");
+  background-size: cover;          
+  background-position: center;     
+  background-repeat: no-repeat;    
+  background-attachment: fixed;
+}
+.title {
+    text-align: center;
+    font-size: 90px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.subtitle {
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.intro {
+    font-size: 20px;
+    margin-left: 20px;
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 20px 24px;
+    background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  border-radius: 12px;
+}
+.list {
+  text-align: left;
+  font-size: 20px;
+  max-width: 300px;
+  margin: 20px auto;
+  padding: 20px 24px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  border-radius: 12px;
+}
+.resort-list {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.resort-sublist {
+  margin-top: 0.3rem;
+  margin-bottom: 0.5rem;
+  margin-left: 1.2rem;
+}
+
+.where-to-ski-title {
+    text-align: center;
+    font-size: 40px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.where-to-ski-body {
+    text-align: center;
+    font-size: 20px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.resort {
+     font-size: 20px;
+    margin-left: 20px;
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 20px 24px;
+    background: rgba(0, 0, 0, 0.55); /* or rgba(255,255,255,0.7) */
+  color: #ffffff;
+  border-radius: 12px;
+}
+

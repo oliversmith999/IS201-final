@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Oliver Smith – Resume</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --accent: #1a73e8;
+      --text-main: #1f2933;
+      --text-muted: #6b7280;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 24px;
+      position: relative;
+    }
+
+    /* back button */
+    .back-button {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translateY(-10px);
+    }
+    .back-button a {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #ffffff;
+      color: var(--accent);
+      text-decoration: none;
+      border-radius: 999px;
+      box-shadow: 0 0 8px rgba(15, 23, 42, 0.18);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .back-button a:hover {
+      background: #f3f4f6;
+    }
+
+    .resume {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 2.2fr 1.4fr;
+      gap: 32px;
+    }
+    /* Header */
+    .header {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 16px;
+      margin-bottom: 12px;
+    }
+    .name-block h1 {
+      font-size: 32px;
+      letter-spacing: 0.03em;
+    }
+    .name-block h2 {
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 4px;
+    }
+    .contact {
+      text-align: right;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact a:hover {
+      text-decoration: underline;
+    }
+    /* Section layout */
+    .section {
+      margin-top: 18px;
+    }
+    .section-title {
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .section-content {
+      font-size: 14px;
+    }
+    /* Experience / Education entries */
+    .item {
+      margin-bottom: 14px;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .item-title {
+      font-weight: 600;
+    }
+    .item-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .item-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .item ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+    .item li {
+      margin-bottom: 3px;
+    }
+    /* Sidebar */
+    .sidebar-section {
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .sidebar-list {
+      list-style: none;
+      margin-top: 6px;
+    }
+    .sidebar-list li {
+      margin-bottom: 6px;
+    }
+    .sidebar-label {
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tag-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .tag {
+      background: #eff3ff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: #1d4ed8;
+      border: 1px solid #dbe4ff;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .resume {
+        grid-template-columns: 1fr;
+        padding: 20px 18px;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .contact {
+        text-align: left;
+      }
+      .back-button {
+        position: static;
+        transform: none;
+        margin-bottom: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="back-button">
+    <a href="index.html">← Back to main site</a>
+  </div>
+
+  <main class="resume">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="name-block">
+        <h1>Oliver Smith</h1>
+        <h2>Pre‑Business Student · BYU</h2>
+      </div>
+      <div class="contact">
+        <!-- Replace with real details -->
+        <div><a href="mailto:oliver@example.com">oliver@example.com</a></div>
+        <div>(555) 555‑5555 · Provo, UT</div>
+        <div><a href="https://www.linkedin.com/in/oliver-smith">linkedin.com/in/oliver-smith</a></div>
+      </div>
+    </header>
+
+    <!-- LEFT COLUMN -->
+    <section>
+      <!-- Education -->
+      <div class="section">
+        <div class="section-title">Education</div>
+        <div class="section-content">
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">Brigham Young University – Marriott School of Business</div>
+              <div class="item-meta">Provo, UT · Sept 2025-Apr 2028</div>
+            </div>
+            <div class="item-subtitle">Bachelor of Science in Pre‑Business</div>
+            <ul>
+              <li>Recipient of Utah Valley University Dean's List honor before transferring to BYU.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="section">
+        <div class="section-title">Experience</div>
+        <div class="section-content">
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">Junior Tax Preparer · The Accounting Factor</div>
+              <div class="item-meta">Sandy, UT · Jan 2025 – Apr 2025</div>
+            </div>
+            <ul>
+              <li>Prepared and reviewed individual and small business tax returns, ensuring accuracy and compliance with federal and state regulations.</li>
+              <li>Worked with Senior Tax Accountants to customize tax strategy for clients to lower tax liability and align with client needs.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">Pest Control Sales Representative · Grit Marketing</div>
+              <div class="item-meta">Providence, RI · May 2022 – Aug 2022</div>
+            </div>
+            <ul>
+              <li>Generated over $80,000 in revenue by acquiring new clients and promoting pest control services.</li>
+              <li>Developed strong customer service and persuasive sales skills through daily client interactions.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">Head Tennis Coach · Utah Youth Tennis</div>
+              <div class="item-meta">Lehi, UT · Feb 2022 – Apr 2022</div>
+            </div>
+            <ul>
+              <li>Led a program of 30+ players and two assistant coaches, fostering skill development and teamwork.</li>
+              <li>Designed and implemented progressive training plans that improved player performance and confidence.</li>
+              <li>Collaborated with parents and staff to coordinate events and ensure program satisfaction.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">Lift Operator · Deer Valley Resort</div>
+              <div class="item-meta">Park City, UT · Nov 2021 – Feb 2022</div>
+            </div>
+            <ul>
+              <li>Operated lifts and heavy machinery safely to keep mountain operations functioning.</li>
+              <li>Delivered a unique and luxury customer experience for guests.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <aside>
+      <!-- Leadership & Service -->
+      <div class="sidebar-section">
+        <div class="section-title">Leadership & Service</div>
+        <ul class="sidebar-list">
+          <li>
+            <div class="sidebar-label">
+              Volunteer Representative & English Teacher · The Church of Jesus Christ of Latter‑day Saints
+            </div>
+            <div class="item-meta">Mongolia · Sep 2022 – Sept 2024</div>
+            <div class="item-meta">
+              Served as a full‑time representative, teaching English in local universities, government offices, and community centers.<br />
+              Coordinated English and religious teaching efforts across multiple provinces, analyzed trends, and delivered leadership trainings to 30+ volunteers.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Skills -->
+      <div class="sidebar-section">
+        <div class="section-title">Skills</div>
+        <ul class="tag-list">
+          <li class="tag">Excel</li>
+          <li class="tag">SQL</li>
+          <li class="tag">VBA</li>
+          <li class="tag">Microsoft Office</li>
+          <li class="tag">Google Workspace</li>
+          <li class="tag">Drake Tax Software</li>
+          <li class="tag">Customer Service</li>
+          <li class="tag">Sales</li>
+          <li class="tag">Coaching</li>
+          <li class="tag">Training & Teaching</li>
+        </ul>
+      </div>
+
+      <!-- Awards & Interests -->
+      <div class="sidebar-section">
+        <div class="section-title">Awards & Interests</div>
+        <ul class="sidebar-list">
+          <li>
+            <span class="sidebar-label">Languages</span><br />
+            <span class="item-meta">Speaks fluent Mongolian.</span>
+          </li>
+          <li>
+            <span class="sidebar-label">Music</span><br />
+            <span class="item-meta">Received Superb rating at Utah Violin Federation 9 years consecutively.</span>
+          </li>
+          <li>
+            <span class="sidebar-label">Outdoor Recreation</span><br />
+            <span class="item-meta">Passionate about skiing, trail running, and climbing.</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+</div>
+</body>
